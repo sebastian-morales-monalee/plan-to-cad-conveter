@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orthographic-to-cad"
+version = "0.1.0"
+description = "Architectural orthographic drawing to auditable 3D model pipeline"
+requires-python = ">=3.11"
+dependencies = [
+  "ezdxf>=1.4",
+  "ifcopenshell>=0.8.0",
+  "matplotlib>=3.9",
+  "numpy>=2.0",
+  "openai>=1.100.0",
+  "Pillow>=10.4",
+  "pydantic>=2.8",
+  "pymupdf>=1.24",
+  "pypdf>=5.0",
+  "python-dotenv>=1.0",
+  "trimesh>=4.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+ortho2cad = "orthographic_to_cad.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
